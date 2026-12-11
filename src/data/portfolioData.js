@@ -10,15 +10,17 @@ import calartsUiuxCert from '../assets/images/certifications/calarts-uiux.jpg';
 const portfolioData = {
     personalInfo: {
         name: "Kunal Khaire",
-        title: "Full-Stack Developer & AI Application Builder",
-        summary: "I build intelligent web applications, scalable backend systems, and meaningful digital experiences that turn complex ideas into practical solutions.",
+        title: "AI Application Developer & Full-Stack Engineer",
+        summary: "I build software that connects people, data and decisions. My work spans campus platforms, marketplaces and applied machine learning.",
         location: "Shirpur, Maharashtra, India",
         phone: "+91-9307056355",
         email: "kunalkhaire302@gmail.com",
-        linkedin: "https://linkedin.com/in/kunal-khaire",
+        linkedin: "https://www.linkedin.com/in/kunal-khaire/",
         github: "https://github.com/kunalkhaire302",
     },
 
+    availability: "Open to internships & full-time roles",
+    resume: "/Kunal_Khaire_Resume.pdf",
     objective: "I’m pursuing a B.Tech in Information Technology, with expected graduation in 2027. I focus on building secure, responsive web apps and integrating AI where it helps users.",
 
     education: [
@@ -26,72 +28,25 @@ const portfolioData = {
             degree: "B.Tech in Information Technology",
             institution: "SVKM's NMIMS MPSTME",
             location: "Shirpur",
-            duration: "2024-2027",
+            duration: "2024–2027",
             type: "undergraduate",
         },
         {
-            degree: "Diploma in Computer Science",
-            institution: "R.C. Patel Polytechnic",
+            degree: "Diploma in Computer Science & Engineering",
+            institution: "R. C. Patel Institute of Technology",
             location: "Shirpur",
-            duration: "2022-2024",
+            duration: "2021–2024",
             type: "diploma",
         },
     ],
 
     skills: {
-        "Frontend": [
-            { name: "React.js", icon: "FaReact" },
-            { name: "Next.js", icon: "SiNextdotjs" },
-            { name: "TypeScript", icon: "SiTypescript" },
-            { name: "JavaScript (ES6+)", icon: "FaJs" },
-            { name: "HTML5", icon: "FaHtml5" },
-            { name: "CSS3", icon: "FaCss3Alt" },
-            { name: "Tailwind CSS", icon: "SiTailwindcss" },
-        ],
-        "Backend": [
-            { name: "Node.js", icon: "FaNode" },
-            { name: "Express.js", icon: "SiExpress" },
-            { name: "REST APIs", icon: "FaCode" },
-            { name: "Socket.io", icon: "SiSocketdotio" },
-            { name: "Prisma", icon: "SiPrisma" },
-            { name: "FastAPI", icon: "SiFastapi" },
-            { name: "ASP.NET Core", icon: "SiDotnet" },
-        ],
-        "Databases": [
-            { name: "PostgreSQL", icon: "SiPostgresql" },
-            { name: "MongoDB", icon: "SiMongodb" },
-            { name: "Redis", icon: "SiRedis" },
-        ],
-        "Languages": [
-            { name: "JavaScript", icon: "FaJs" },
-            { name: "TypeScript", icon: "SiTypescript" },
-            { name: "Python", icon: "FaPython" },
-            { name: "C#", icon: "SiDotnet" },
-            { name: "SQL", icon: "FaDatabase" },
-        ],
-        "AI / ML": [
-            { name: "TensorFlow", icon: "SiTensorflow" },
-            { name: "FastAPI Model Serving", icon: "SiFastapi" },
-            { name: "AI Integration", icon: "FaBrain" },
-        ],
-        "Tools & Cloud": [
-            { name: "Git", icon: "FaGitAlt" },
-            { name: "GitHub", icon: "FaGithub" },
-            { name: "Postman", icon: "SiPostman" },
-            { name: "Firebase", icon: "SiFirebase" },
-            { name: "BullMQ", icon: "FaCode" },
-            { name: "Vercel", icon: "SiVercel" },
-            { name: "Render", icon: "SiRender" },
-            { name: "MongoDB Atlas", icon: "SiMongodb" },
-        ],
-        "Concepts": [
-            { name: "RBAC", icon: "FaCode" },
-            { name: "JWT Authentication", icon: "FaCode" },
-            { name: "Real-Time Systems", icon: "FaCode" },
-            { name: "REST API Design", icon: "FaCode" },
-            { name: "Background Job Processing", icon: "FaCode" },
-            { name: "Data Structures and Algorithms", icon: "FaBrain" },
-        ],
+  'Frontend': ['React','Next.js','TypeScript','JavaScript','Tailwind CSS','HTML5','CSS3'],
+  'Backend': ['Node.js','Express','FastAPI','Flask','ASP.NET Core','Prisma','C#','REST APIs','JWT authentication','RBAC'],
+  'AI / ML': ['Python','scikit-learn','XGBoost','TensorFlow'],
+  'Databases': ['PostgreSQL','MongoDB','Redis','SQL'],
+  'Real-time systems': ['BullMQ','Redis','Socket.IO','Firebase'],
+  'Engineering tools': ['Git','GitHub','Vercel','Render','Postman','MongoDB Atlas'],
     },
 
     experience: [
@@ -99,10 +54,10 @@ const portfolioData = {
             id: 5,
             position: "Full Stack Web Development Intern",
             company: "ElevanceSkills",
-            duration: "Sep 2026",
+            duration: "Sep–Oct 2026",
             type: "Remote",
             achievements: [
-                "Engineered AutoMarket, a production-grade used-car marketplace for buying and selling vehicles",
+                "Built AutoMarket, a used-car marketplace connecting buyers, sellers and operations staff",
                 "Implemented advanced search, filtering, seller workflows, and AI-powered intelligence",
                 "Built using Next.js, React, TypeScript, ASP.NET Core, PostgreSQL, and Supabase",
             ],
@@ -123,7 +78,7 @@ const portfolioData = {
         {
             id: 1,
             position: "Web Development Intern",
-            company: "EasyBytes Web Solutions",
+            company: "EazyByts Web Solutions",
             duration: "Dec 2025",
             type: "Remote",
             achievements: [
@@ -135,9 +90,9 @@ const portfolioData = {
         {
             id: 3,
             position: "Web Development Intern",
-            company: "N P IT Solutions",
-            duration: "Apr-May 2023",
-            type: "Remote",
+            company: "NPIT Solutions",
+            duration: "2023",
+            type: "Industry internship",
             achievements: [
                 "Designed responsive interfaces",
                 "Improved frontend performance using HTML, CSS, and JavaScript",
@@ -155,6 +110,7 @@ const portfolioData = {
             date: "Nov 5, 2026",
             description: "Completed an online course authorized by California Institute of the Arts and offered through Coursera.",
             link: "https://coursera.org/verify/NQ9CW22KA7OQ",
+            thumbnail: "/orbit/calarts-uiux.webp",
             image: calartsUiuxCert,
         },
         {
@@ -164,6 +120,7 @@ const portfolioData = {
             date: "Oct 3, 2026",
             description: "Completed comprehensive online course authorized by AI CERTs and offered through Coursera.",
             link: "https://coursera.org/verify/3KZ9BRWF4JGS",
+            thumbnail: "/orbit/ai-certs.webp",
             image: aiCertsImage,
         },
         {
@@ -172,7 +129,8 @@ const portfolioData = {
             issuer: "AWS Academy",
             date: "Sep 17, 2026",
             description: "Completed 60 hours of Cloud Architecting training and earned the AWS Academy Graduate badge.",
-            link: "https://www.credly.com/go/kQ0nlb17",
+            link: "https://www.credly.com/go/kQ0nIb17",
+            thumbnail: "/orbit/aws-academy.webp",
             image: awsCertsImage,
         },
         {
@@ -181,6 +139,7 @@ const portfolioData = {
             issuer: "Tata",
             date: "2025",
             description: "Completed comprehensive job simulation focused on GenAI-powered data analytics",
+            thumbnail: "/orbit/tata-forage.webp",
             image: tataForageCert,
         },
         {
@@ -189,6 +148,7 @@ const portfolioData = {
             issuer: "JPMorgan Chase & Co.",
             date: "2026",
             description: "Awarded to Kunal Khaire for completing the Software Engineering Job Simulation on February 14, 2026, covering Project Setup, Kafka, H2, and REST API development.",
+            thumbnail: "/orbit/jpmc-forage.webp",
             image: jpmcForageCert,
         },
         {
@@ -197,6 +157,7 @@ const portfolioData = {
             issuer: "Forage",
             date: "August 10, 2026",
             description: "Awarded to Kunal Khaire for completing the Commonwealth Bank Software Engineering Job Simulation through Forage in August 2026, covering practical tasks including modifying an existing .NET backend, modifying an existing React/Redux frontend, modifying client requests, code coverage, and creating a pull request.",
+            thumbnail: "/orbit/cba-forage-new.webp",
             image: cbaForageCert,
         },
     ],

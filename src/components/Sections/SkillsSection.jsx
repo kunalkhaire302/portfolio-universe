@@ -1,82 +1,106 @@
 import React, { useState } from 'react';
-import {
-    FaBrain, FaCode, FaCss3Alt, FaDatabase, FaGitAlt,
-    FaGithub, FaHtml5, FaJs, FaNode, FaPython, FaReact,
-} from 'react-icons/fa';
-import {
-    SiDotnet, SiFastapi, SiNextdotjs, SiPostgresql, SiTensorflow,
-    SiExpress, SiFirebase, SiMongodb, SiPostman, SiPrisma, SiRedis,
-    SiRender, SiSocketdotio, SiTailwindcss, SiTypescript, SiVercel,
-} from 'react-icons/si';
 import SectionContainer from '../Layout/SectionContainer';
-import portfolioData from '../../data/portfolioData';
+import data from '../../data/portfolioData';
 
-const icons = {
-    FaBrain, FaCode, FaCss3Alt, FaDatabase, FaGitAlt,
-    FaGithub, FaHtml5, FaJs, FaNode, FaPython, FaReact,
-    SiDotnet, SiFastapi, SiNextdotjs, SiPostgresql, SiTensorflow,
-    SiExpress, SiFirebase, SiMongodb, SiPostman, SiPrisma, SiRedis,
-    SiRender, SiSocketdotio, SiTailwindcss, SiTypescript, SiVercel,
+const normalise = (name) =>
+  name
+    .toLowerCase()
+    .replace(/\.js|\s*\(es6\+\)/g, '')
+    .trim();
+const groups = data.skills;
+const contextual = {
+  bullmq: ['placementx'],
+  'socket.io': ['placementx'],
+  firebase: ['placementx'],
+  vercel: ['automarket', 'capstonex'],
+  render: ['carbon-footprint-ai'],
+  github: ['placementx', 'capstonex', 'automarket', 'carbon-footprint-ai'],
+  git: ['placementx', 'capstonex', 'automarket', 'carbon-footprint-ai'],
 };
-
-const SkillIcon = ({ name }) => {
-    const Icon = icons[name] || FaCode;
-    return <Icon aria-hidden="true" />;
-};
-
-const SkillsSection = () => {
-    const categories = Object.keys(portfolioData.skills);
-    const [activeCategory, setActiveCategory] = useState(categories[0]);
-    const activeSkills = portfolioData.skills[activeCategory];
-
-    return (
-        <SectionContainer id="skills" className="section--skills">
-            <div className="section-heading section-heading--split">
-                <div>
-                    <h2>A connected <span>technology stack.</span></h2>
-                </div>
-                <p>Tools are grouped by the role they play in shipping a product—from interface and API design to data, intelligence, and delivery.</p>
-            </div>
-
-            <div className="skills-layout">
-                <div className="skill-tabs" aria-label="Technology categories">
-                    {categories.map((category, index) => (
-                        <button
-                            key={category}
-                            type="button"
-                            aria-pressed={category === activeCategory}
-                            aria-controls="skill-panel"
-                            onClick={() => setActiveCategory(category)}
-                        >
-                            <span>0{index + 1}</span>
-                            {category}
-                        </button>
-                    ))}
-                </div>
-
-                <div
-                    id="skill-panel"
-                    role="region"
-                    aria-label={`${activeCategory} technologies`}
-                    aria-live="polite"
-                    className="skill-network"
-                >
-                    <div className="skill-network__core">
-                        <span>Active system</span>
-                        <strong>{activeCategory}</strong>
-                    </div>
-                    <div className="skill-network__grid">
-                        {activeSkills.map((skill, index) => (
-                            <article key={skill.name} className="skill-node" style={{ '--skill-index': index }}>
-                                <span className="skill-node__icon"><SkillIcon name={skill.icon} /></span>
-                                <h3>{skill.name}</h3>
-                            </article>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </SectionContainer>
-    );
-};
-
-export default SkillsSection;
+function matches(technology) {
+  return data.projects.filter(
+    (p) =>
+      p.technologies.some((t) => normalise(t) === normalise(technology)) ||
+      contextual[normalise(technology)]?.includes(p.slug),
+  );
+}
+export default function SkillsSection() {
+  const [category, setCategory] = useState('Frontend');
+  const [technology, setTechnology] = useState('React');
+  const related = matches(technology);
+  return (
+    <SectionContainer id="skills">
+      <h2 className="chapter-title">
+        Technical <em>DNA.</em>
+      </h2>
+      <div className="dna">
+        <div className="dna-select">
+          {Object.keys(groups).map((name) => (
+            <button
+              key={name}
+              aria-pressed={category === name}
+              onClick={() => {
+                setCategory(name);
+                setTechnology(groups[name][0]);
+              }}
+            >
+              {name}
+              <span aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+        <svg
+          className="dna-wires"
+          viewBox="0 0 80 120"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {Object.keys(groups).map((name, i) => (
+            <path
+              key={name}
+              className={name === category ? 'selected' : ''}
+              pathLength="1"
+              d={`M0 ${10 + i * 20} C40 ${10 + i * 20}, 34 60, 80 60`}
+            />
+          ))}
+          <circle cx="75" cy="60" r="2" />
+        </svg>
+        <div className="dna-panel">
+          <p className="small-label">Connected technologies</p>
+          <h3>{category}</h3>
+          <div className="tech-choices">
+            {groups[category].map((t) => (
+              <button
+                aria-pressed={technology === t}
+                onClick={() => setTechnology(t)}
+                key={t}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <div className="evidence" aria-live="polite">
+            <strong>{technology}</strong>
+            {related.length ? (
+              <ul>
+                {related.map((p) => (
+                  <li key={p.slug}>
+                    <a href={'/projects/' + p.slug}>{p.title} ↗</a>{' '}
+                    <span>{p.category}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>
+                Listed in Kunal’s technical skills.{' '}
+                <a href={data.resume} download>
+                  View résumé ↗
+                </a>
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </SectionContainer>
+  );
+}

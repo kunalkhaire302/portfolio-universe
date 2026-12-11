@@ -2,10 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import projects from '../data/projects.json';
 import './ProjectStudy.css';
 
-export function resolveProject(pathname) {
-  const match = /^\/projects\/([a-z0-9-]+)\/?$/.exec(pathname);
-  return match && projects.find(project => project.slug === match[1]);
-}
+export { default as resolveProject } from '../data/resolveProject';
 
 function Picture({ image, hero }) {
   return <figure className="study-media">
@@ -52,14 +49,14 @@ export default function ProjectStudy({ project: p }) {
       if (meta) meta.content = name.endsWith('title') ? title : name === 'og:type' ? 'article' : description;
     }
   }, [p]);
-  if (!p) return <main className="study"><header className="study-hero">
+  if (!p) return <main id="content" tabIndex="-1" className="study"><header className="study-hero">
     <small>404</small><h1>Page not found</h1><p>This project address is unavailable.</p>
     <a href="/#projects">Back to projects</a></header></main>;
 
   const sections = [
     { id: 'overview', title: 'At a glance', body: <>
       <ul className="technology-list">{p.technologies.map(t => <li key={t}>{t}</li>)}</ul>
-      {p.role && <p>{p.role}</p>}{p.team && <p>{p.team}</p>}
+      {p.audience && <p><strong>Who it serves</strong> · {p.audience}</p>}{p.role && <p>{p.role}</p>}{p.team && <p>{p.team}</p>}
       {p.upstream && <a href={p.upstream}>Upstream project on GitHub</a>}</> },
     { id: 'problem', title: 'The problem', body: p.problem },
     { id: 'solution', title: 'The solution', body: <><p>{p.solution}</p>
@@ -74,11 +71,15 @@ export default function ProjectStudy({ project: p }) {
       </figure>}
     </> },
     { id: 'decisions', title: 'Engineering decisions', body: p.decision },
+    { id: 'contribution', title: 'My contribution', body: p.contribution },
     { id: 'results', title: 'Results and limitations', body: (p.results || p.limitations) && <>{p.results && <p>{p.results}</p>}{p.limitations && <p>{p.limitations}</p>}</> },
+    { id: 'next', title: 'Next steps', body: p.nextStep },
+    { id: 'sources', title: 'Source evidence', body: <><p>Repository snapshot reviewed {p.sources.retrieved}.</p><ul className="study-list">{p.sources.paths.map(path =>
+      <li key={path}><a href={p.github + '/blob/' + p.sources.commit + '/' + path.split('/').map(encodeURIComponent).join('/')}>{path}</a></li>)}</ul></> },
   ].filter(s => s.body);
   const index = projects.indexOf(p);
   const adjacent = offset => projects[(index + offset + projects.length) % projects.length];
-  return <main className="study"><article>
+  return <main id="content" tabIndex="-1" className="study"><article>
     <header className="study-hero">
       <a href={'/#project-' + p.id}>← Back to projects</a>
       <div className="study-meta">{p.category}<span>{p.status}</span></div>

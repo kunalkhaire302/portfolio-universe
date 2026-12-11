@@ -1,12 +1,11 @@
 import React from 'react';
-
-const Footer = () => {
-    return (
-        <footer className="relative z-10 bg-canvas py-8 text-center text-sm text-muted backdrop-blur-sm">
-            <p>Designed & Built by Kunal Khaire</p>
-            <p className="mt-2">© {new Date().getFullYear()} Portfolio Universe. All rights reserved.</p>
-        </footer>
-    );
-};
-
-export default Footer;
+export default function Footer() {
+  return (
+    <footer className="folio-footer">
+      <div className="frame">
+        <span>© {new Date().getFullYear()} Kunal Khaire</span>
+        <a href="/#home">Back to introduction ↑</a>
+      </div>
+    </footer>
+  );
+}

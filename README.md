@@ -1,64 +1,26 @@
-# Kunal Khaire — Portfolio Universe
+# KunalUniverse
 
-A responsive developer portfolio for Kunal Khaire, a full-stack developer and AI application builder. The experience combines a semantic project constellation, selected-project storytelling, an interactive technology network, a career timeline, and accessible contact and credential flows.
+Kunal Khaire’s engineering portfolio has two entry points. The homepage follows nine chapters from his education to the products he builds. The recruiter profile brings education, skills, contributions, experience and contact information together on one page.
 
-[Live portfolio](https://www.kunaluniverse.tech/) · [Report an issue](https://github.com/kunalkhaire302/portfolio-universe/issues)
+## Run locally
 
-## Highlights
+Use `npm ci` to install the locked dependencies and `npm start` to start the Create React App development server.
 
-- Real-data Project Constellation with keyboard-focus previews and direct project links.
-- Sticky featured-project stack on desktop with a conventional card layout on smaller screens.
-- Keyboard-selectable technology categories sourced from the portfolio data model.
-- Scroll-triggered section reveals that respect `prefers-reduced-motion`.
-- Accessible mobile navigation, certificate dialog focus management, and visible focus states.
-- Dark navy/cyan design system with mobile safe-area and touch interaction support.
-- Lightweight active runtime: the production bundle does not load the legacy Three.js scenes.
-
-## Stack
-
-- React 19 and Create React App
-- Framer Motion
-- Tailwind CSS 3 plus a shared CSS design system
-- React Icons
-- Testing Library and Jest
-- Vercel deployment configuration
-
-## Local development
-
-```bash
-git clone https://github.com/kunalkhaire302/portfolio-universe.git
-cd portfolio-universe
-npm install
-npm start
-```
-
-The development server opens at `http://localhost:3000` by default.
-
-## Verification
-
-```bash
+```sh
 npx eslint src --no-cache
-npm test -- --watchAll=false
+npm test -- --watchAll=false --runInBand
 npm run build
 ```
 
-## Project structure
+The production build also generates a sitemap, a recovery page and HTML metadata for each project and the recruiter profile. Vercel serves the generated files in `build/`. The contact actions use email, telephone and the browser clipboard. The portfolio does not require service credentials.
 
-```text
-public/                  Static metadata, icons, and resume
-src/components/         Layout, sections, and interactive UI
-src/data/portfolioData  Verified personal, project, skill, and experience data
-src/index.css           Shared design, motion, and responsive system
-tailwind.config.js      Theme tokens and responsive configuration
-vercel.json             Production deployment settings
-```
+## Maintain the content
 
-## Updating content
+- Edit `src/data/projects.json` for project scenes, individual contributions, architecture, status, reviewed repository revisions and screenshot captions.
+- Edit `src/data/portfolioData.js` for education, experience, skills, contact details and credentials. The downloadable résumé is `public/Kunal_Khaire_Resume.pdf`.
+- Store reviewed product screenshots in `public/case-studies/`. The asset inventory records the available workflow views and the remaining gap.
+- Use `src/data/chapters.js` for chapter labels, `src/story.css` for editorial layouts and motion, and `src/index.css` for base tokens and credential/contact styles.
 
-Edit `src/data/projects.json` for project cards and their `/projects/<slug>` articles. Each entry records the repository, reviewed branch, commit, retrieval date and source paths. Verify those references when refreshing an article. Store reviewed screenshots and demo stills in `public/case-studies/`. The other homepage sections use `src/data/portfolioData.js`.
+The redesign report covers the initial audit, implementation decisions, acceptance checks and limitations. [Redesign report](docs/redesign.md) · [Product asset inventory](docs/product-assets.md)
 
-## Contact
-
-- [GitHub](https://github.com/kunalkhaire302)
-- [LinkedIn](https://linkedin.com/in/kunal-khaire)
-- [Email](mailto:kunalkhaire302@gmail.com)
+[Production domain](https://www.kunaluniverse.tech/)
