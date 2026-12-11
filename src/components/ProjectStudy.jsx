@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import projects from '../data/projects.json';
 import './ProjectStudy.css';
+import useCinematicMotion from '../motion/useCinematicMotion';
 
 export { default as resolveProject } from '../data/resolveProject';
 
@@ -40,6 +41,8 @@ function Contents({ sections }) {
 }
 
 export default function ProjectStudy({ project: p }) {
+  const article = useRef(null);
+  useCinematicMotion(article);
   useEffect(() => {
     const title = (p?.title || 'Page not found') + ' | Kunal Khaire';
     const description = p?.description || 'Explore the project archive.';
@@ -79,7 +82,7 @@ export default function ProjectStudy({ project: p }) {
   ].filter(s => s.body);
   const index = projects.indexOf(p);
   const adjacent = offset => projects[(index + offset + projects.length) % projects.length];
-  return <main id="content" tabIndex="-1" className="study"><article>
+  return <main id="content" tabIndex="-1" className="study" ref={article}><article>
     <header className="study-hero">
       <a href={'/#project-' + p.id}>← Back to projects</a>
       <div className="study-meta">{p.category}<span>{p.status}</span></div>

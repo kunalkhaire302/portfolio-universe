@@ -17,7 +17,7 @@ export default function HeroContent({ personalInfo: p }) {
         Chapter 01<b>/</b>Introduction
       </p>
       <h1 aria-label={p.name}>
-        {first}{' '}
+        <span className="intro-first">{first}</span>{' '}
         <em>
           {last}
           <span>.</span>

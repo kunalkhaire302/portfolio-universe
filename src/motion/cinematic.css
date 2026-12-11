@@ -1,0 +1,484 @@
+:root {
+  --motion-control: 220ms;
+  --motion-reveal: 520ms;
+  --motion-orbit: 760ms;
+  --motion-stagger: 65ms;
+  --motion-travel: 18px;
+}
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--lilac);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.mast-links a {
+  position: relative;
+}
+.mast-links a[aria-current]::before {
+  display: none;
+}
+.mast-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0.4rem;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--lilac);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.mast-links a[aria-current]::after {
+  transform: scaleX(1);
+}
+.masthead[data-scrolled='true'] {
+  border-bottom-color: var(--soft-line);
+}
+.scene-meter {
+  display: flex;
+  gap: 0.28rem;
+  margin-top: 0.6rem;
+}
+.scene-meter span {
+  flex: 1;
+  height: 2px;
+  background: var(--soft-line);
+}
+.scene-meter [data-filled='true'] {
+  background: var(--lilac);
+}
+.scene-text {
+  display: grid;
+}
+.scene-text > p {
+  grid-area: 1 / 1;
+}
+.scene-text > [data-current='false'] {
+  visibility: hidden;
+}
+.product-image {
+  display: grid;
+}
+.product-image > img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.product-image-alt {
+  opacity: 0;
+}
+.product-image-alt[data-current='true'] {
+  opacity: 1;
+  background: #161119;
+}
+.contact-orbit {
+  position: absolute;
+  width: min(53%, 40rem);
+  bottom: -19%;
+  right: 0;
+  color: var(--lilac);
+  opacity: 0.27;
+  pointer-events: none;
+}
+.contact-orbit path {
+  stroke: currentColor;
+  stroke-width: 0.7;
+}
+.contact-orbit circle {
+  fill: var(--coral);
+}
+.journey-rail > svg {
+  transform-origin: top;
+  transform: scaleY(var(--rail-fill, 1));
+}
+.experience-timeline__line {
+  transform: scaleY(var(--rail-fill, 1));
+  background: var(--lilac);
+}
+.journey-list li[data-reading] > span,
+.experience-entry[data-reading] .experience-entry__marker {
+  color: var(--coral);
+}
+.journey-list li[data-reading]::before {
+  background: var(--coral);
+}
+.experience-entry[data-reading] .experience-entry__marker {
+  border-color: var(--coral);
+}
+.dna-panel {
+  min-block-size: 22rem;
+}
+.flow li + li::before {
+  content: none;
+}
+.flow-connector {
+  position: absolute;
+  width: 1.4rem;
+  left: -1.48rem;
+  top: calc(50% - 0.2rem);
+  overflow: visible;
+  color: var(--soft-line);
+}
+.flow-connector path {
+  fill: none;
+  stroke: currentColor;
+}
+.flow-connector circle {
+  display: none;
+  fill: var(--coral);
+}
+[data-flow-current='true'] .flow-connector {
+  color: var(--lilac);
+}
+[data-flow-current='true'] .flow-connector circle {
+  display: block;
+  transform: translateX(21px);
+}
+.value-list article {
+  position: relative;
+}
+.value-list article::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 2.6rem;
+  height: 1px;
+  background: var(--lilac);
+  transform-origin: left;
+}
+.study-media {
+  overflow: clip;
+}
+.study-pagination a:hover {
+  color: var(--coral);
+}
+@media (max-width: 939px) {
+  .flow-connector {
+    width: 0.8rem;
+    left: -0.85rem;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --motion-travel: 8px;
+    --motion-reveal: 380ms;
+  }
+  .flow-connector {
+    width: 0.9rem;
+    top: -0.65rem;
+    left: 1rem;
+    rotate: 90deg;
+  }
+  .contact-orbit {
+    width: 94%;
+    bottom: -8%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mast-links a::after,
+  .value-list article::before {
+    transition: transform var(--motion-control) var(--ease-out);
+  }
+  .masthead,
+  .scene-meter span,
+  .journey-list li > span,
+  .experience-entry__marker {
+    transition:
+      background-color var(--motion-control),
+      border-color var(--motion-control),
+      color var(--motion-control);
+  }
+  .menu-sheet {
+    animation: motion-menu var(--motion-control) var(--ease-out);
+  }
+  .intro-first,
+  .intro-copy h1 em {
+    display: inline-block;
+    animation: motion-type var(--motion-reveal) var(--ease-out) both;
+  }
+  .intro-copy h1 em {
+    animation-delay: var(--motion-stagger);
+  }
+  .intro-role,
+  .intro-summary,
+  .intro-actions {
+    animation: motion-slide var(--motion-reveal) var(--ease-out) both;
+  }
+  .intro-summary {
+    animation-delay: var(--motion-stagger);
+  }
+  .opening .kicker i,
+  .cinematic .kicker[data-arrived] i {
+    transform-origin: left;
+    animation: motion-line var(--motion-reveal) var(--ease-out) both;
+  }
+  .orbital-field {
+    animation: motion-orbit-in var(--motion-orbit) var(--ease-out) both;
+  }
+  .orbit-draw {
+    stroke-dasharray: 1;
+    animation: motion-draw var(--motion-orbit) var(--ease-out) both;
+  }
+  .orbit-pin {
+    animation-delay: calc(var(--motion-stagger) * 3);
+  }
+  .chapter-title[data-arrived],
+  .study-section[data-arrived] h2,
+  .study-hero h1,
+  .contact-layout[data-arrived] h2 {
+    animation: motion-type var(--motion-reveal) var(--ease-out) both;
+  }
+  .journey-list li[data-arrived] p,
+  .journey-list li[data-arrived] .journey-preview,
+  .evidence-copy,
+  .flow-note > div,
+  .study-section[data-arrived] .study-steps li,
+  .experience-entry[data-arrived] li,
+  .value-list article[data-arrived] p,
+  .contact-layout[data-arrived] .contact-copy a {
+    animation: motion-slide var(--motion-reveal) var(--ease-out) both;
+  }
+  .study-steps li:nth-child(2),
+  .experience-entry li:nth-child(2),
+  .contact-copy .contact-resume {
+    animation-delay: var(--motion-stagger) !important;
+  }
+  .study-steps li:nth-child(n + 3),
+  .experience-entry li:nth-child(n + 3) {
+    animation-delay: calc(var(--motion-stagger) * 2) !important;
+  }
+  .dna[data-arrived] .dna-select button,
+  .tech-choices button,
+  .system-sheet[data-arrived] .flow li,
+  .archive > a[data-arrived] strong {
+    animation: motion-slide var(--motion-reveal) var(--ease-out) both;
+  }
+  :is(.dna-select, .tech-choices, .flow) > :nth-child(even) {
+    animation-delay: var(--motion-stagger) !important;
+  }
+  :is(.dna-select, .flow) > :nth-child(n + 3) {
+    animation-delay: calc(var(--motion-stagger) * 2) !important;
+  }
+  .product-stage[data-arrived] h3 {
+    animation: motion-type var(--motion-reveal) var(--ease-out);
+  }
+  .product-stage[data-arrived] .stack-labels {
+    animation: motion-slide var(--motion-reveal) var(--ease-out);
+  }
+  .product-stage[data-arrived] .product-image,
+  .certification-card[data-arrived] .certification-card__image,
+  .study-media[data-arrived] img {
+    animation: motion-mask var(--motion-reveal) var(--ease-out);
+  }
+  [data-product='automarket'] {
+    --mask-edge: 0 0 0 18%;
+  }
+  [data-product='capstonex'] {
+    --mask-edge: 10% 0 10%;
+  }
+  [data-product='carbon-footprint-ai'] {
+    --mask-edge: 0 0 18%;
+  }
+  [data-product='placementx'] {
+    --mask-edge: 0 12% 0 0;
+  }
+  [data-product='automarket'] .scene-copy {
+    --motion-x: 11px;
+  }
+  [data-product='carbon-footprint-ai'] .scene-meter span {
+    transition: background-color 360ms;
+  }
+  .scene-copy[data-current='true'] {
+    animation: motion-slide var(--motion-control) var(--ease-out);
+  }
+  .product-image-alt {
+    transition: opacity var(--motion-reveal) var(--ease-out);
+  }
+  .system-sheet[data-arrived] .flow-connector path,
+  .study-section[data-arrived] .study-flow::before,
+  #contact:has(.contact-layout[data-arrived]) .contact-orbit path {
+    stroke-dasharray: 1;
+    animation: motion-draw var(--motion-orbit) var(--ease-out) both;
+  }
+  [data-flow-current='true'] .flow-connector circle {
+    animation: motion-packet var(--motion-reveal) var(--ease-out) both;
+  }
+  .beyond-grid article[data-arrived] {
+    animation: motion-slide var(--motion-reveal) var(--ease-out);
+  }
+  .beyond-grid article:nth-child(2) {
+    animation-delay: var(--motion-stagger) !important;
+  }
+  .value-list article[data-arrived]::before {
+    animation: motion-line var(--motion-reveal) var(--ease-out);
+  }
+  .study-flow {
+    position: relative;
+  }
+  .study-section[data-arrived] .study-flow::before {
+    content: '';
+    position: absolute;
+    inset: 1.45rem 0 auto;
+    height: 1px;
+    background: var(--lilac);
+    transform-origin: left;
+    animation-name: motion-line;
+  }
+  .contact-cta:hover {
+    transform: translateY(-2px);
+  }
+  .contact-cta {
+    transition:
+      transform var(--motion-control),
+      background-color var(--motion-control);
+  }
+}
+@media (min-width: 941px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .opening .earth {
+    transform: translateY(calc(var(--orbit-exit, 0) * 76px));
+  }
+  .opening .sky-chart {
+    transform: translateY(calc(var(--orbit-exit, 0) * 26px));
+  }
+  .opening .orbit-track {
+    transform: rotate(calc(var(--orbit-exit, 0) * 5deg));
+  }
+  .opening .intro-copy {
+    transform: translateY(calc(var(--orbit-exit, 0) * 17px));
+  }
+  .opening-foot a {
+    transform: translateY(calc(var(--orbit-exit, 0) * -8px));
+  }
+  @supports (animation-timeline: view()) {
+    .study-media {
+      animation: study-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 25% exit 50%;
+    }
+    @keyframes study-drift {
+      from {
+        translate: 0 8px;
+      }
+      to {
+        translate: 0 -8px;
+      }
+    }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .certification-card img {
+    transition: transform var(--motion-control) var(--ease-out);
+  }
+  .certification-card:hover img {
+    transform: scale(1.025);
+  }
+}
+@keyframes motion-type {
+  from {
+    clip-path: inset(0 0 18%);
+    transform: translateY(6px);
+  }
+  to {
+    clip-path: inset(-14%);
+    transform: none;
+  }
+}
+@keyframes motion-slide {
+  from {
+    transform: translate(var(--motion-x, 0), var(--motion-travel));
+    opacity: 0.76;
+  }
+}
+@keyframes motion-line {
+  from {
+    transform: scaleX(0.15);
+  }
+}
+@keyframes motion-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes motion-menu {
+  from {
+    transform: translateY(-10px);
+    opacity: 0.85;
+  }
+}
+@keyframes motion-orbit-in {
+  from {
+    scale: 0.97;
+    opacity: 0.85;
+  }
+}
+@keyframes motion-mask {
+  from {
+    clip-path: inset(var(--mask-edge, 0 9% 0 0));
+    opacity: 0.83;
+  }
+}
+@keyframes motion-packet {
+  from {
+    transform: translateX(0);
+    opacity: 0.2;
+  }
+}
+
+.certificate-dialog[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    .certificate-dialog {
+      opacity: 1;
+      transition:
+        opacity var(--motion-control),
+        display var(--motion-control) allow-discrete;
+    }
+    .certificate-dialog[hidden] {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @starting-style {
+      .certificate-dialog:not([hidden]) {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+.cinematic .section-container::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: var(--gutter);
+  width: 4rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--lilac), transparent);
+  pointer-events: none;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cinematic .section-container:has(.kicker[data-arrived])::after {
+    animation: motion-line var(--motion-orbit) var(--ease-out);
+  }
+  .study-pagination[data-arrived] a { animation: motion-slide var(--motion-reveal) var(--ease-out); }
+  .study-pagination[data-arrived] a:last-child { --motion-x: -9px; }
+}
+
+/* Keep the first mobile paint free of image and SVG animation work. */
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .opening .orbital-field, .opening .orbit-draw { animation: none; }
+  .intro-first, .intro-copy h1 em { animation-name: motion-slide; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-actions { animation-name: motion-actions; }
+}
+@keyframes motion-actions {
+  from { transform: translateY(5px); }
+}

@@ -79,14 +79,25 @@ function OrbitFigure() {
         />
         <svg className="orbit-track" viewBox="0 0 600 540" fill="none">
           <g transform="rotate(-28 300 258)" stroke="#bda1e6">
-            <path d="M52 258a248 64 0 0 0 496 0" strokeWidth="1.4" />
+            <path
+              className="orbit-draw"
+              pathLength="1"
+              d="M52 258a248 64 0 0 0 496 0"
+              strokeWidth="1.4"
+            />
             <path
               d="M52 258a248 64 0 0 1 95-50 M500 220q50 16 48 38"
               opacity=".7"
             />
             <circle cx="85" cy="290" r="4" fill="#ff9d8c" stroke="none" />
           </g>
-          <path d="M312 251l60 59h121" stroke="#e4d6ff" strokeWidth=".9" />
+          <path
+            className="orbit-pin orbit-draw"
+            pathLength="1"
+            d="M312 251l60 59h121"
+            stroke="#e4d6ff"
+            strokeWidth=".9"
+          />
           <circle cx="312" cy="251" r="4" fill="#ffb09d" />
           <circle cx="312" cy="251" r="9" stroke="#ffb09d" opacity=".6" />
           <text

@@ -23,17 +23,28 @@ export default function Navigation({ projectPage, recruiter }) {
   const toggle = useRef(null);
   useEffect(() => {
     if (projectPage || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: '-12% 0px -65% 0px' },
-    );
-    document
-      .querySelectorAll('main > section[id]')
-      .forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    let observer;
+    const sections = document.querySelectorAll('main > section[id]');
+    function observe() {
+      observer?.disconnect();
+      const guide = Math.round(window.innerHeight * 0.25);
+      observer = new IntersectionObserver(
+        (entries) => {
+          const current = entries.find(({ isIntersecting }) => isIntersecting);
+          if (current) setActive(current.target.id);
+        },
+        {
+          rootMargin: `-${guide}px 0px -${window.innerHeight - guide - 1}px 0px`,
+        },
+      );
+      sections.forEach((element) => observer.observe(element));
+    }
+    observe();
+    window.addEventListener('resize', observe);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', observe);
+    };
   }, [projectPage]);
   useEffect(() => {
     if (!open) return;
@@ -110,7 +121,11 @@ export default function Navigation({ projectPage, recruiter }) {
   );
   return (
     <>
-      <header className="masthead">
+      <header
+        className="masthead"
+        data-scrolled={active !== 'home' && !recruiter}
+      >
+        {!recruiter && <span className="reading-progress" aria-hidden="true" />}
         <nav
           aria-label="Primary navigation"
           inert={open}

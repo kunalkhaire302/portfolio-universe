@@ -25,9 +25,9 @@ export default function useProductScene(count) {
         count - 1,
         Math.max(0, Math.floor(progress * count)),
       );
-      if (current !== last) {
+      if (current !== last && !el.contains(document.activeElement)) {
         last = current;
-        if (!el.contains(document.activeElement)) select(current);
+        select(current);
       }
     }
     function schedule() {
