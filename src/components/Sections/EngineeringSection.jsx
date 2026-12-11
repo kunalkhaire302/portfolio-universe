@@ -32,7 +32,17 @@ export default function EngineeringSection() {
         <p className="system-overview">{project.architecture}</p>
         <ol className="flow" key={project.slug}>
           {project.flow.map((layer, i) => (
-            <li key={layer}>
+            <li key={layer} data-flow-current={step === i}>
+              {i > 0 && (
+                <svg
+                  aria-hidden="true"
+                  className="flow-connector"
+                  viewBox="0 0 36 10"
+                >
+                  <path d="M0 5H34m-5-4 5 4-5 4" pathLength="1" />
+                  <circle cy="5" cx="4" r="2" />
+                </svg>
+              )}
               <button aria-pressed={step === i} onClick={() => setStep(i)}>
                 <small>0{i + 1}</small>
                 {layer}
@@ -41,8 +51,10 @@ export default function EngineeringSection() {
           ))}
         </ol>
         <div className="flow-note" aria-live="polite">
-          <strong>{project.flow[step]}</strong>
-          <p>{project.flowDetails[step]}</p>
+          <div key={project.slug + step}>
+            <strong>{project.flow[step]}</strong>
+            <p>{project.flowDetails[step]}</p>
+          </div>
         </div>
         <a
           className="text-link"

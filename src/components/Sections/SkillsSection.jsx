@@ -68,7 +68,7 @@ export default function SkillsSection() {
         <div className="dna-panel">
           <p className="small-label">Connected technologies</p>
           <h3>{category}</h3>
-          <div className="tech-choices">
+          <div className="tech-choices" key={category}>
             {groups[category].map((t) => (
               <button
                 aria-pressed={technology === t}
@@ -80,24 +80,26 @@ export default function SkillsSection() {
             ))}
           </div>
           <div className="evidence" aria-live="polite">
-            <strong>{technology}</strong>
-            {related.length ? (
-              <ul>
-                {related.map((p) => (
-                  <li key={p.slug}>
-                    <a href={'/projects/' + p.slug}>{p.title} ↗</a>{' '}
-                    <span>{p.category}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p>
-                Listed in Kunal’s technical skills.{' '}
-                <a href={data.resume} download>
-                  View résumé ↗
-                </a>
-              </p>
-            )}
+            <div className="evidence-copy" key={technology}>
+              <strong>{technology}</strong>
+              {related.length ? (
+                <ul>
+                  {related.map((p) => (
+                    <li key={p.slug}>
+                      <a href={'/projects/' + p.slug}>{p.title} ↗</a>{' '}
+                      <span>{p.category}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>
+                  Listed in Kunal’s technical skills.{' '}
+                  <a href={data.resume} download>
+                    View résumé ↗
+                  </a>
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </div>

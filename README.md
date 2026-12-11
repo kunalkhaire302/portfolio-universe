@@ -21,6 +21,6 @@ The production build also generates a sitemap, a recovery page and HTML metadata
 - Store reviewed product screenshots in `public/case-studies/`. The asset inventory records the available workflow views and the remaining gap.
 - Use `src/data/chapters.js` for chapter labels, `src/story.css` for editorial layouts and motion, and `src/index.css` for base tokens and credential/contact styles.
 
-The redesign report covers the initial audit, implementation decisions, acceptance checks and limitations. [Redesign report](docs/redesign.md) · [Product asset inventory](docs/product-assets.md)
+The redesign report covers the initial audit, implementation decisions, acceptance checks and limitations. [Redesign report](docs/redesign.md) · [Product asset inventory](docs/product-assets.md) · [Cinematic motion and browser checks](docs/cinematic-motion.md)
 
 [Production domain](https://www.kunaluniverse.tech/)

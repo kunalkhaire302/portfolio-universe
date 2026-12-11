@@ -18,7 +18,11 @@ const ContactSection = () => {
 
     return (
         <SectionContainer id="contact" className="section--contact">
-            <div aria-hidden="true" className="contact-aura" />
+            <svg className="contact-orbit" viewBox="0 0 440 280" aria-hidden="true" fill="none">
+                <path pathLength="1" d="M18 215C-21 142 192 26 360 30S418 149 279 207 44 263 18 215Z" />
+                <path pathLength="1" d="M50 239C-13 206 103 62 263 24S452 68 369 151 116 277 50 239Z" />
+                <circle cx="360" cy="30" r="4" />
+            </svg>
             <div className="contact-layout">
                 <div className="contact-copy">
                     <h2>My next chapter could be <em>with you.</em></h2>

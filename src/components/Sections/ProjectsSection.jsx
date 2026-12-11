@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import useProductScene from '../UI/useProductScene';
 import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import data from '../../data/portfolioData';
@@ -32,10 +32,21 @@ function Product({ project: p, index }) {
     ['Result', p.results],
   ];
   const [stage, scene, setScene] = useProductScene(scenes.length);
-  const image =
-    scene >= 2 && p.screenshots?.length ? p.screenshots[0] : p.heroImage;
+  const [announcement, setAnnouncement] = useState('');
+  const alternate = p.screenshots?.[0];
+  const showAlternate = Boolean(alternate && scene >= 2);
+  const image = showAlternate ? alternate : p.heroImage;
+  function chooseScene(index) {
+    setScene(index);
+    setAnnouncement(scenes[index].join('. '));
+  }
   return (
-    <div ref={stage} id={'project-' + p.id} className="product-stage">
+    <div
+      ref={stage}
+      id={'project-' + p.id}
+      className="product-stage"
+      data-product={p.slug}
+    >
       <article className="product-spread" style={{ '--stack-index': index }}>
         <div className="product-copy">
           <p className="small-label">
@@ -56,15 +67,32 @@ function Product({ project: p, index }) {
               <button
                 aria-pressed={i === scene}
                 key={name}
-                onClick={() => setScene(i)}
+                onClick={() => chooseScene(i)}
               >
                 {name}
               </button>
             ))}
           </div>
-          <p className="scene-copy" key={scene} aria-live="polite">
-            {scenes[scene][1]}
-          </p>
+          <div className="scene-meter" aria-hidden="true">
+            {scenes.map(([name], i) => (
+              <span key={name} data-filled={i <= scene} />
+            ))}
+          </div>
+          <div className="scene-text">
+            {scenes.map(([name, copy], i) => (
+              <p
+                key={name}
+                className="scene-copy"
+                data-current={scene === i}
+                aria-hidden={scene !== i}
+              >
+                {copy}
+              </p>
+            ))}
+          </div>
+          <span className="sr-only" role="status">
+            {announcement}
+          </span>
           <ProjectLinks project={p} />
         </div>
         <figure className={'product-plate plate-' + p.slug}>
@@ -72,13 +100,31 @@ function Product({ project: p, index }) {
             <span>Product view</span>
             <span>{p.status}</span>
           </div>
-          <img
-            loading="lazy"
-            src={image.src}
-            width={image.width}
-            height={image.height}
-            alt={image.alt}
-          />
+          <div
+            className="product-image"
+            style={{
+              aspectRatio: p.heroImage.width + ' / ' + p.heroImage.height,
+            }}
+          >
+            <img
+              loading="lazy"
+              src={p.heroImage.src}
+              width={p.heroImage.width}
+              height={p.heroImage.height}
+              alt={showAlternate ? '' : p.heroImage.alt}
+            />
+            {alternate && (
+              <img
+                loading="lazy"
+                className="product-image-alt"
+                data-current={showAlternate}
+                src={alternate.src}
+                width={alternate.width}
+                height={alternate.height}
+                alt={showAlternate ? alternate.alt : ''}
+              />
+            )}
+          </div>
           <figcaption>{image.caption}</figcaption>
         </figure>
       </article>

@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useRef } from 'react';
 import Navigation from './components/Layout/Navigation';
 import Footer from './components/Layout/Footer';
 import HeroSection from './components/Sections/HeroSection';
@@ -13,6 +13,8 @@ import ContactSection from './components/Sections/ContactSection';
 import { prefersRecruiter, rememberMode } from './data/chapters';
 import resolveProject from './data/resolveProject';
 import './story.css';
+import './motion/cinematic.css';
+import useCinematicMotion from './motion/useCinematicMotion';
 
 const Recruiter = lazy(() => import('./components/Recruiter'));
 const Study = lazy(() => import('./components/ProjectStudy'));
@@ -20,6 +22,8 @@ const Study = lazy(() => import('./components/ProjectStudy'));
 export default function App() {
   const path = window.location.pathname;
   const home = path === '/';
+  const cinematic = useRef(null);
+  useCinematicMotion(cinematic);
   const recruiter = /^\/recruiter\/?$/.test(path);
   useEffect(() => {
     if (recruiter) {
@@ -55,7 +59,7 @@ export default function App() {
       </a>
       <Navigation projectPage={!home} recruiter={recruiter} />
       {home ? (
-        <main id="content" tabIndex="-1">
+        <main id="content" className="cinematic" ref={cinematic} tabIndex="-1">
           <HeroSection />
           <AboutSection />
           <SkillsSection />
