@@ -1,115 +1,134 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { FaArrowDown } from 'react-icons/fa';
-import portfolioData from '../../data/portfolioData';
-import HeroArchitecture from './Hero/HeroArchitecture';
+import { FiArrowDown, FiMapPin } from 'react-icons/fi';
 import HeroContent from './Hero/HeroContent';
+import data from '../../data/portfolioData';
 
-const HeroSection = () => {
-    const heroRef = useRef(null);
-    const pointerGlowRef = useRef(null);
-    const pointerFrameRef = useRef(null);
-    const pointerBoundsRef = useRef(null);
-    const reducedMotion = useReducedMotion();
-    const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-    const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.25 });
-
-    const firstNameY = useTransform(progress, [0, 1], [0, -76]);
-    const lastNameY = useTransform(progress, [0, 1], [0, -56]);
-    const nameScale = useTransform(progress, [0, 1], [1, 0.91]);
-    const nameOpacity = useTransform(progress, [0, 0.72, 1], [1, 0.7, 0.28]);
-    const supportY = useTransform(progress, [0, 1], [0, -46]);
-    const supportOpacity = useTransform(progress, [0, 0.65, 1], [1, 0.82, 0.24]);
-    const badgeY = useTransform(progress, [0, 1], [0, -30]);
-    const badgeOpacity = useTransform(progress, [0, 0.72, 1], [1, 0.78, 0.18]);
-    const actionY = useTransform(progress, [0, 1], [0, -24]);
-    const actionOpacity = useTransform(progress, [0, 0.7, 1], [1, 0.72, 0]);
-    const socialOpacity = useTransform(progress, [0, 0.62, 0.9], [1, 0.7, 0]);
-    const architectureY = useTransform(progress, [0, 0.55, 1], [0, -16, -72]);
-    const architectureScale = useTransform(progress, [0, 0.42, 0.72, 1], [1, 1.055, 0.99, 0.94]);
-    const architectureOpacity = useTransform(progress, [0, 0.7, 1], [1, 0.84, 0.12]);
-    const cyanY = useTransform(progress, [0, 1], [0, -70]);
-    const blueY = useTransform(progress, [0, 1], [0, -34]);
-    const ambientOpacity = useTransform(progress, [0, 0.72, 1], [1, 0.74, 0]);
-    const invitationOpacity = useTransform(progress, [0, 0.08, 0.22], [1, 0.58, 0]);
-    const progressScale = useTransform(progress, [0, 1], [0, 1]);
-    const dividerScale = useTransform(progress, [0.72, 0.9], [0, 1]);
-    const dividerOpacity = useTransform(progress, [0.72, 0.86, 1], [0, 0.55, 0]);
-
-    useEffect(() => () => {
-        if (pointerFrameRef.current) cancelAnimationFrame(pointerFrameRef.current);
-    }, []);
-
-    const handlePointerEnter = (event) => {
-        if (event.pointerType === 'mouse') pointerBoundsRef.current = event.currentTarget.getBoundingClientRect();
-    };
-
-    const handlePointerMove = (event) => {
-        if (event.pointerType !== 'mouse' || !pointerGlowRef.current) return;
-        const bounds = pointerBoundsRef.current || event.currentTarget.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-
-        if (pointerFrameRef.current) cancelAnimationFrame(pointerFrameRef.current);
-        pointerFrameRef.current = requestAnimationFrame(() => {
-            pointerGlowRef.current?.style.setProperty('transform', `translate3d(calc(-50% + ${x * 42}px), calc(-50% + ${y * 30}px), 0)`);
-            pointerFrameRef.current = null;
-        });
-    };
-
-    const handlePointerLeave = () => {
-        pointerBoundsRef.current = null;
-        pointerGlowRef.current?.style.setProperty('transform', 'translate3d(-50%, -50%, 0)');
-    };
-
-    const scrollStyles = reducedMotion ? {} : {
-        firstName: { y: firstNameY, scale: nameScale, opacity: nameOpacity },
-        lastName: { y: lastNameY, scale: nameScale, opacity: nameOpacity },
-        support: { y: supportY, opacity: supportOpacity },
-        badges: { y: badgeY, opacity: badgeOpacity },
-        actions: { y: actionY, opacity: actionOpacity },
-        socials: { y: actionY, opacity: socialOpacity },
-        architecture: { y: architectureY, scale: architectureScale, opacity: architectureOpacity },
-    };
-
-    return (
-        <section
-            ref={heroRef}
-            id="home"
-            className="hero-section"
-            onPointerEnter={handlePointerEnter}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
-        >
-            <motion.div aria-hidden="true" className="hero-ambient hero-ambient--cyan" style={reducedMotion ? undefined : { y: cyanY, opacity: ambientOpacity }}>
-                <div ref={pointerGlowRef} className="hero-pointer-glow" />
-            </motion.div>
-            <motion.div aria-hidden="true" className="hero-ambient hero-ambient--blue" style={reducedMotion ? undefined : { y: blueY, opacity: ambientOpacity }} />
-            <div aria-hidden="true" className="hero-vignette" />
-
-            <div className="hero-shell">
-                <div className="hero-layout">
-                    <HeroContent personalInfo={portfolioData.personalInfo} reducedMotion={reducedMotion} scrollStyles={scrollStyles} />
-                    <HeroArchitecture reducedMotion={reducedMotion} scrollStyle={scrollStyles.architecture} />
-                </div>
-            </div>
-
-            <motion.div aria-hidden="true" className="hero-progress" style={reducedMotion ? undefined : { opacity: invitationOpacity }}>
-                <span><motion.i style={reducedMotion ? undefined : { scaleY: progressScale }} /></span>
-            </motion.div>
-
-            <motion.a
-                href="#about"
-                className="hero-scroll-invitation"
-                style={reducedMotion ? undefined : { opacity: invitationOpacity }}
-            >
-                <span>Scroll to explore</span>
-                <FaArrowDown aria-hidden="true" />
-            </motion.a>
-
-            <motion.div aria-hidden="true" className="hero-exit-divider" style={reducedMotion ? undefined : { scaleX: dividerScale, opacity: dividerOpacity }} />
-        </section>
+function OrbitFigure() {
+  const figure = useRef(null);
+  useEffect(() => {
+    const el = figure.current;
+    const finePointer = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
     );
-};
+    function move(event) {
+      if (!finePointer.matches) return;
+      const box = el.getBoundingClientRect();
+      el.style.setProperty('--spot-x', event.clientX - box.left + 'px');
+      el.style.setProperty('--spot-y', event.clientY - box.top + 'px');
+    }
+    el.addEventListener('pointermove', move, { passive: true });
+    return () => el.removeEventListener('pointermove', move);
+  }, []);
+  return (
+    <figure
+      ref={figure}
+      className="orbit-figure"
+      aria-label="Earth seen from space, with an orbit marking Kunal's home in India"
+    >
+      <div className="orbital-field" aria-hidden="true">
+        <svg className="sky-chart" viewBox="0 0 600 540" fill="none">
+          <defs>
+            <pattern
+              id="dots"
+              width="35"
+              height="35"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="1" cy="1" r=".85" fill="#c4b5fd" opacity=".35" />
+            </pattern>
+          </defs>
+          <rect width="600" height="540" fill="url(#dots)" />
+          <g stroke="currentColor">
+            <circle cx="300" cy="258" r="201" strokeDasharray="1 7" />
+            <circle cx="300" cy="258" r="224" opacity=".34" />
+            <path
+              d="M14 258h572 M300 14v488"
+              opacity=".26"
+              strokeDasharray="3 6"
+            />
+          </g>
+          <g fill="#e4d6ff">
+            {[
+              [87, 99],
+              [489, 108],
+              [532, 221],
+              [103, 428],
+              [322, 49],
+              [240, 453],
+              [124, 230],
+              [432, 438],
+              [68, 309],
+            ].map(([x, y]) => (
+              <path
+                key={x}
+                transform={'translate(' + x + ' ' + y + ')'}
+                d="M0-4 1-1 4 0 1 1 0 4 -1 1 -4 0 -1-1Z"
+              />
+            ))}
+          </g>
+        </svg>
+        <img
+          className="earth"
+          src="/orbit/earth-850.webp"
+          srcSet="/orbit/earth-240.webp 240w, /orbit/earth-420.webp 420w, /orbit/earth-850.webp 850w"
+          sizes="(max-width: 700px) 211px, (max-width: 1440px) 28vw, 420px"
+          width="850"
+          height="850"
+          alt=""
+          fetchPriority="high"
+        />
+        <svg className="orbit-track" viewBox="0 0 600 540" fill="none">
+          <g transform="rotate(-28 300 258)" stroke="#bda1e6">
+            <path d="M52 258a248 64 0 0 0 496 0" strokeWidth="1.4" />
+            <path
+              d="M52 258a248 64 0 0 1 95-50 M500 220q50 16 48 38"
+              opacity=".7"
+            />
+            <circle cx="85" cy="290" r="4" fill="#ff9d8c" stroke="none" />
+          </g>
+          <path d="M312 251l60 59h121" stroke="#e4d6ff" strokeWidth=".9" />
+          <circle cx="312" cy="251" r="4" fill="#ffb09d" />
+          <circle cx="312" cy="251" r="9" stroke="#ffb09d" opacity=".6" />
+          <text
+            x="409"
+            y="300"
+            fill="#eee1ff"
+            fontFamily="monospace"
+            fontSize="11"
+            letterSpacing="2"
+          >
+            SHIRPUR, IN
+          </text>
+        </svg>
+      </div>
+      <figcaption>
+        <span className="figure-key" />
+        Fig. 01 <b>/</b> Home orbit
+      </figcaption>
+    </figure>
+  );
+}
 
-export default HeroSection;
+export default function HeroSection() {
+  return (
+    <section id="home" className="opening">
+      <div className="frame opening-layout">
+        <HeroContent personalInfo={data.personalInfo} />
+        <OrbitFigure />
+      </div>
+      <div className="frame opening-foot">
+        <span>
+          <FiMapPin />
+          Shirpur, India
+        </span>
+        <a href="#about">
+          <FiArrowDown />
+          Scroll to explore
+        </a>
+        <span>
+          Portfolio <b>/</b> 2026
+        </span>
+      </div>
+    </section>
+  );
+}

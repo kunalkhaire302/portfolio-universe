@@ -5,7 +5,7 @@
     "title": "PlacementX",
     "category": "Campus recruitment",
     "status": "Single-college pilot",
-    "live": "https://placementx-ten.vercel.app/",
+    "live": "https://placementx-v1.vercel.app/",
     "description": "One placement drive connects a recruiter’s brief, a student’s verified profile and the placement office’s selection record.",
     "technologies": [
       "React",
@@ -61,6 +61,116 @@
       "Express API",
       "Prisma",
       "PostgreSQL"
+    ],
+    "contribution": "Built role-based placement workflows, secured APIs with JWT, and integrated queued eligibility checks and notifications as part of the NMIMS capstone team.",
+    "audience": "Students, recruiters and college placement staff",
+    "nextStep": "Validate the mobile pilot on physical devices.",
+    "flow": [
+      "React / Expo",
+      "Express + JWT",
+      "Prisma / PostgreSQL",
+      "BullMQ / Redis",
+      "Socket.IO / FCM"
+    ],
+    "flowDetails": [
+      "Students and staff use role-specific web and mobile interfaces.",
+      "The API authenticates requests and enforces role permissions.",
+      "Prisma persists verified records, eligibility criteria and application state.",
+      "Background workers process eligibility and notification jobs.",
+      "Live events and push notifications reach the student interface."
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "capstonex",
+    "title": "CapstoneX",
+    "category": "Academic project governance",
+    "status": "Development stage",
+    "live": "https://www.capstonex.me/",
+    "role": "Kunal Khaire · credited author",
+    "description": "A shared review workflow for capstone students, mentors and administrators, from team formation to evaluation.",
+    "technologies": [
+      "Next.js",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "FastAPI"
+    ],
+    "problem": "A proposed topic, its approval history and a mentor’s weekly feedback belong to the same project. Each participant needs access to the part they can act on.",
+    "solution": "Role-specific screens connect group formation, topic review, mentor allocation and progress reporting. Administrators can review recommendations alongside the supporting evidence.",
+    "features": [
+      "Team formation and topic submissions",
+      "Approval workflows",
+      "Mentor allocation",
+      "Weekly progress and evaluation"
+    ],
+    "journey": [
+      "Students form a group and submit a project topic.",
+      "The proposed topic enters review and the group receives a mentor.",
+      "The group submits progress updates for mentor review and evaluation."
+    ],
+    "architecture": "Next.js presents the role-specific interfaces. Express handles governance rules and PostgreSQL persistence. Separate FastAPI runtimes serve decision-support requests.",
+    "decision": "The governed AI workflow records evidence and confidence and retains human approval. A reviewer can inspect a recommendation before it changes a project decision.",
+    "results": "The readiness matrix records passing backend assertions and frontend type and lint checks. The README documents deployment evidence for the backend and focused AI Team runtime.",
+    "limitations": "Full-lifecycle authenticated browser coverage, migration and restore verification, and independently reviewed model quality remain open. Deployment of the complete ML workload is unverified.",
+    "heroImage": {
+      "src": "/case-studies/capstone-demo.webp",
+      "width": 1280,
+      "height": 800,
+      "alt": "CapstoneX demo showing administrator, mentor and student workspace choices.",
+      "caption": "Role selection in the public CapstoneX demo."
+    },
+    "icon": "FaGraduationCap",
+    "featured": true,
+    "github": "https://github.com/kunalkhaire302/CapstoneX-Powered-Academic-Project-Governance-and-Intelligence-Platform",
+    "sources": {
+      "branch": "main",
+      "retrieved": "2026-11-25",
+      "commit": "03e65422e0281a4e46ef769d806f7e6b49152b93",
+      "paths": [
+        "README.md",
+        "docs/PRODUCTION_READINESS_MATRIX.md",
+        "docs/capstoneX.mp4"
+      ],
+      "media": "docs/capstoneX.mp4"
+    },
+    "requestPath": [
+      "Next.js client",
+      "Express governance API",
+      "PostgreSQL"
+    ],
+    "contribution": "Built proposal, team formation and mentor allocation workflows and integrated the FastAPI recommendation service.",
+    "audience": "Student teams, mentors and academic administrators",
+    "nextStep": "Extend authenticated lifecycle tests and independently evaluate recommendation quality.",
+    "flow": [
+      "Next.js",
+      "Express API",
+      "FastAPI service",
+      "Human review",
+      "PostgreSQL"
+    ],
+    "flowDetails": [
+      "Role-specific screens collect a proposal or review request.",
+      "The governance API owns permissions and review rules.",
+      "Decision-support services return recommendations with evidence and confidence.",
+      "A reviewer decides whether to accept a recommendation.",
+      "The governance API persists the project decision and its history."
+    ],
+    "screenshots": [
+      {
+        "src": "/case-studies/capstone-mentor.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "Mentor workspace in the public CapstoneX interactive demo.",
+        "caption": "Mentor workspace in the public demo, using fictional university data."
+      },
+      {
+        "src": "/case-studies/capstone-review.webp",
+        "width": 1200,
+        "height": 675,
+        "alt": "CapstoneX demo illustration of project movement and an audit trail.",
+        "caption": "Governance dashboard from the repository’s demo video, with illustrative figures."
+      }
     ]
   },
   {
@@ -119,6 +229,18 @@
       "Next.js client",
       "ASP.NET Core API",
       "Private PostgreSQL schema"
+    ],
+    "contribution": "Built reusable React interfaces for vehicle discovery and seller intake, connected them to REST APIs, and tested the workflows during the ElevanceSkills internship.",
+    "audience": "Car buyers, private sellers and marketplace operations staff",
+    "nextStep": "Configure production media storage and transactional messaging providers.",
+    "screenshots": [
+      {
+        "src": "/case-studies/auto-sell.webp",
+        "width": 1280,
+        "height": 800,
+        "alt": "Vehicle details form in AutoMarket’s four-step seller flow.",
+        "caption": "The first step in the public seller intake flow."
+      }
     ]
   },
   {
@@ -184,67 +306,10 @@
       ],
       "media": "frontend/assets/carbon-footprint-demo.mp4"
     },
-    "role": "Kunal Khaire · credited developer"
-  },
-  {
-    "id": 12,
-    "slug": "capstonex",
-    "title": "CapstoneX",
-    "category": "Academic project governance",
-    "status": "Development stage",
-    "live": "https://www.capstonex.me/",
-    "role": "Kunal Khaire · credited author",
-    "description": "A shared review workflow for capstone students, mentors and administrators, from team formation to evaluation.",
-    "technologies": [
-      "Next.js",
-      "TypeScript",
-      "Express",
-      "PostgreSQL",
-      "FastAPI"
-    ],
-    "problem": "A proposed topic, its approval history and a mentor’s weekly feedback belong to the same project. Each participant needs access to the part they can act on.",
-    "solution": "Role-specific screens connect group formation, topic review, mentor allocation and progress reporting. Administrators can review recommendations alongside the supporting evidence.",
-    "features": [
-      "Team formation and topic submissions",
-      "Approval workflows",
-      "Mentor allocation",
-      "Weekly progress and evaluation"
-    ],
-    "journey": [
-      "Students form a group and submit a project topic.",
-      "The proposed topic enters review and the group receives a mentor.",
-      "The group submits progress updates for mentor review and evaluation."
-    ],
-    "architecture": "Next.js presents the role-specific interfaces. Express handles governance rules and PostgreSQL persistence. Separate FastAPI runtimes serve decision-support requests.",
-    "decision": "The governed AI workflow records evidence and confidence and retains human approval. A reviewer can inspect a recommendation before it changes a project decision.",
-    "results": "The readiness matrix records passing backend assertions and frontend type and lint checks. The README documents deployment evidence for the backend and focused AI Team runtime.",
-    "limitations": "Full-lifecycle authenticated browser coverage, migration and restore verification, and independently reviewed model quality remain open. Deployment of the complete ML workload is unverified.",
-    "heroImage": {
-      "src": "/case-studies/capstone-review.webp",
-      "width": 1200,
-      "height": 675,
-      "alt": "CapstoneX demo illustration of project movement and an audit trail.",
-      "caption": "Governance dashboard from the repository’s demo video, with illustrative figures."
-    },
-    "icon": "FaGraduationCap",
-    "featured": true,
-    "github": "https://github.com/kunalkhaire302/CapstoneX-Powered-Academic-Project-Governance-and-Intelligence-Platform",
-    "sources": {
-      "branch": "main",
-      "retrieved": "2026-11-25",
-      "commit": "03e65422e0281a4e46ef769d806f7e6b49152b93",
-      "paths": [
-        "README.md",
-        "docs/PRODUCTION_READINESS_MATRIX.md",
-        "docs/capstoneX.mp4"
-      ],
-      "media": "docs/capstoneX.mp4"
-    },
-    "requestPath": [
-      "Next.js client",
-      "Express governance API",
-      "PostgreSQL"
-    ]
+    "role": "Kunal Khaire · credited developer",
+    "contribution": "Developed the lifestyle-to-estimate application and its user-facing breakdown of emissions and suggested changes.",
+    "audience": "Individuals exploring household emissions",
+    "nextStep": "Evaluate predictions against independent real-world emissions data."
   },
   {
     "id": 1,

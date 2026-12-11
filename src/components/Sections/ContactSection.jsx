@@ -21,11 +21,12 @@ const ContactSection = () => {
             <div aria-hidden="true" className="contact-aura" />
             <div className="contact-layout">
                 <div className="contact-copy">
-                    <h2>Let&apos;s build something <span>meaningful.</span></h2>
-                    <p>I&apos;m open to thoughtful conversations about software engineering, intelligent applications, product ideas, and collaborative technical work.</p>
+                    <h2>My next chapter could be <em>with you.</em></h2>
+                    <p>I’m looking for opportunities to build intelligent software, solve meaningful problems and contribute to an ambitious engineering team.</p>
                     <a href={`mailto:${personalInfo.email}`} className="button button--primary contact-cta">
-                        Email Me <FaArrowRight aria-hidden="true" />
+                        Contact me <FaArrowRight aria-hidden="true" />
                     </a>
+                    <a className="cta contact-resume" href={portfolioData.resume} download>Download résumé ↓</a>
                 </div>
 
                 <div className="contact-panel">

@@ -1,125 +1,116 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import {
-    FaChartBar, FaCog, FaGraduationCap, FaHome, FaLeaf, FaLock,
-    FaRocket, FaShoppingCart, FaUserShield,
-} from 'react-icons/fa';
-import { FaArrowUpRightFromSquare, FaGithub } from 'react-icons/fa6';
+import useProductScene from '../UI/useProductScene';
+import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
+import data from '../../data/portfolioData';
 import SectionContainer from '../Layout/SectionContainer';
-import portfolioData from '../../data/portfolioData';
 
-const iconMap = {
-    FaRocket, FaShoppingCart, FaLock, FaUserShield, FaCog,
-    FaChartBar, FaHome, FaLeaf, FaGraduationCap,
-};
-
-const ProjectActions = ({ project }) => (
-    <div className="project-actions">
-        <a href={`/projects/${project.slug}`} aria-label={`View case study for ${project.title}`}>View case study →</a>
-        {project.live && (
-            <a className="project-actions__secondary" href={project.live} target="_blank" rel="noopener noreferrer">
-                Live demo <FaArrowUpRightFromSquare aria-hidden="true" />
-            </a>
-        )}
-        {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-actions__secondary">
-                GitHub <FaGithub aria-hidden="true" />
-            </a>
-        )}
+export function ProjectLinks({ project }) {
+  return (
+    <div className="product-links">
+      <a href={'/projects/' + project.slug}>
+        Case study <FiArrowRight />
+      </a>
+      {project.live && (
+        <a href={project.live}>
+          Live demo <FiArrowUpRight />
+        </a>
+      )}
+      <a href={project.github}>
+        GitHub <FiArrowUpRight />
+      </a>
     </div>
-);
+  );
+}
 
-const FeaturedProject = ({ project, index }) => {
-    const Icon = iconMap[project.icon] || FaRocket;
+function Product({ project: p, index }) {
+  const scenes = [
+    ['Problem', p.problem],
+    ['Solution', p.solution],
+    ['Workflow', p.journey.join(' ')],
+    ['Engineering', p.decision],
+    ['My contribution', p.contribution],
+    ['Result', p.results],
+  ];
+  const [stage, scene, setScene] = useProductScene(scenes.length);
+  const image =
+    scene >= 2 && p.screenshots?.length ? p.screenshots[0] : p.heroImage;
+  return (
+    <div ref={stage} id={'project-' + p.id} className="product-stage">
+      <article className="product-spread" style={{ '--stack-index': index }}>
+        <div className="product-copy">
+          <p className="small-label">
+            0{index + 1} <b>/</b> {p.category}
+          </p>
+          <h3>{p.title}</h3>
+          <p className="product-description">{p.description}</p>
+          <ul className="stack-labels">
+            {p.technologies.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <div
+            className="scene-switch"
+            aria-label={p.title + ' product scenes'}
+          >
+            {scenes.map(([name], i) => (
+              <button
+                aria-pressed={i === scene}
+                key={name}
+                onClick={() => setScene(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <p className="scene-copy" key={scene} aria-live="polite">
+            {scenes[scene][1]}
+          </p>
+          <ProjectLinks project={p} />
+        </div>
+        <figure className={'product-plate plate-' + p.slug}>
+          <div className="plate-head">
+            <span>Product view</span>
+            <span>{p.status}</span>
+          </div>
+          <img
+            loading="lazy"
+            src={image.src}
+            width={image.width}
+            height={image.height}
+            alt={image.alt}
+          />
+          <figcaption>{image.caption}</figcaption>
+        </figure>
+      </article>
+    </div>
+  );
+}
 
-    return (
-        <article id={`project-${project.id}`} className="featured-project" style={{ '--stack-index': index }}>
-            <div className="featured-project__content">
-                <div className="featured-project__meta">
-                    <span>Featured build / 0{index + 1}</span>
-                    <span>{project.technologies.length} technologies</span>
-                </div>
-                <div>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                </div>
-                <ul className="feature-list" aria-label={`${project.title} capabilities`}>
-                    {project.features.slice(0, 4).map((feature) => <li key={feature}>{feature}</li>)}
-                </ul>
-                <ul className="technology-list" aria-label={`${project.title} technologies`}>
-                    {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-                </ul>
-                <ProjectActions project={project} />
-            </div>
-
-            <div className="featured-project__visual" aria-hidden="true">
-                <div className="project-blueprint">
-                    <span className="project-blueprint__label">System blueprint</span>
-                    <Icon />
-                    <i className="project-blueprint__line project-blueprint__line--one" />
-                    <i className="project-blueprint__line project-blueprint__line--two" />
-                    <i className="project-blueprint__node project-blueprint__node--one" />
-                    <i className="project-blueprint__node project-blueprint__node--two" />
-                    <i className="project-blueprint__node project-blueprint__node--three" />
-                    <span className="project-blueprint__status">{project.category}</span>
-                </div>
-            </div>
-        </article>
-    );
-};
-
-const ProjectCard = ({ project, index }) => {
-    const Icon = iconMap[project.icon] || FaRocket;
-
-    return (
-        <motion.article
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-            className="project-card"
-            id={`project-${project.id}`}
-        >
-            <div className="project-card__topline">
-                <span><Icon aria-hidden="true" /></span>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-            </div>
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            <ul className="technology-list" aria-label={`${project.title} technologies`}>
-                {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-            </ul>
-            <ProjectActions project={project} />
-        </motion.article>
-    );
-};
-
-const ProjectsSection = () => {
-    const featuredProjects = portfolioData.projects.filter((project) => project.featured);
-    const otherProjects = portfolioData.projects.filter((project) => !project.featured);
-
-    return (
-        <SectionContainer id="projects" className="section--projects">
-            <div className="section-heading section-heading--split">
-                <div>
-                    <h2>Products built for <span>real use.</span></h2>
-                </div>
-                <p>Full-stack platforms, intelligent workflows, and data products built with practical constraints in mind.</p>
-            </div>
-
-            <div className="featured-projects">
-                {featuredProjects.map((project, index) => <FeaturedProject key={project.id} project={project} index={index} />)}
-            </div>
-
-            <div className="project-archive-heading">
-                <h3>Project archive</h3>
-                <span>{otherProjects.length} additional builds</span>
-            </div>
-            <div className="project-grid">
-                {otherProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
-            </div>
-        </SectionContainer>
-    );
-};
-
-export default ProjectsSection;
+export default function ProjectsSection() {
+  return (
+    <SectionContainer id="projects">
+      <h2 className="chapter-title">
+        Selected <em>work.</em>
+      </h2>
+      <div className="product-stack">
+        {data.projects
+          .filter((p) => p.featured)
+          .map((p, i) => (
+            <Product key={p.slug} project={p} index={i} />
+          ))}
+      </div>
+      <div className="archive">
+        <h3>Project archive</h3>
+        {data.projects
+          .filter((p) => !p.featured)
+          .map((p) => (
+            <a id={'project-' + p.id} href={'/projects/' + p.slug} key={p.slug}>
+              <strong>{p.title}</strong>
+              <span>{p.category}</span>
+              <FiArrowUpRight />
+            </a>
+          ))}
+      </div>
+    </SectionContainer>
+  );
+}

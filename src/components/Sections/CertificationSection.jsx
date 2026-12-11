@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { FaArrowUpRightFromSquare, FaXmark } from 'react-icons/fa6';
 import SectionContainer from '../Layout/SectionContainer';
 import portfolioData from '../../data/portfolioData';
@@ -41,19 +40,19 @@ const CertificationSection = () => {
         <SectionContainer id="certifications" className="section--certifications">
             <div className="section-heading section-heading--split">
                 <div>
-                    <h2>Certifications</h2>
+                    <h2 className="chapter-title">Beyond the <em>code.</em></h2>
                 </div>
-                <p>Selected certifications and practical simulations that extend my engineering, cloud, and applied-AI foundation.</p>
+                <p>Design, cloud architecture and the communities where I keep learning.</p>
             </div>
 
-            <div className="certification-grid">
+            <div className="beyond-grid">
+                <article><p className="small-label">Community</p><h3>Techfest, IIT Bombay</h3><p>As a college ambassador, I connect students with competitions, events and opportunities to participate.</p></article>
+                <article><p className="small-label">Cloud architecture</p><h3>60 hours</h3><p>AWS Academy Cloud Architecting training, completed in September 2026.</p></article>
+            </div>
+            <details className="credentials"><summary>Certifications and job simulations <span>{portfolioData.certifications.length} credentials</span></summary><div className="certification-grid">
                 {portfolioData.certifications.map((certificate, index) => (
-                    <motion.article
+                    <article
                         key={certificate.id}
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
                         className="certification-card"
                     >
                         <button
@@ -65,7 +64,7 @@ const CertificationSection = () => {
                             }}
                             className="certification-card__image"
                         >
-                            <img src={certificate.image} alt="" loading="lazy" />
+                            <img src={certificate.thumbnail} alt="" loading="lazy" />
                         </button>
                         <div className="certification-card__body">
                             <div className="certification-card__meta">
@@ -91,28 +90,21 @@ const CertificationSection = () => {
                                 )}
                             </div>
                         </div>
-                    </motion.article>
+                    </article>
                 ))}
             </div>
 
-            {createPortal(<AnimatePresence>
+            </details>
+            {createPortal(<>
                 {selectedCertificate && (
-                    <motion.div
+                    <div
                         role="dialog"
                         aria-modal="true"
                         aria-label={`${selectedCertificate.title} preview`}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
                         className="certificate-dialog"
                         onClick={() => setSelectedCertificate(null)}
                     >
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.96 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.96 }}
-                            transition={{ duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
+                        <div
                             className="certificate-dialog__content"
                             onClick={(event) => event.stopPropagation()}
                         >
@@ -120,10 +112,10 @@ const CertificationSection = () => {
                                 <FaXmark aria-hidden="true" />
                             </button>
                             <img src={selectedCertificate.image} alt={`${selectedCertificate.title} certificate`} />
-                        </motion.div>
-                    </motion.div>
+                        </div>
+                    </div>
                 )}
-            </AnimatePresence>, document.body)}
+            </>, document.body)}
         </SectionContainer>
     );
 };
